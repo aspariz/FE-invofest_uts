@@ -95,7 +95,7 @@ const CategoriesPage = () => {
         </div>
 
         {loading ? (
-          <div className="h-[300px] bg-[repeating-linear-gradient(-45deg,#f0f0f0,#f0f0f0_10px,#e0e0e0_10px,#e0e0e0_20px)] border-4 border-black shadow-[6px_6px_0px_#000]" />
+          <div className="h-75 bg-[repeating-linear-gradient(-45deg,#f0f0f0,#f0f0f0_10px,#e0e0e0_10px,#e0e0e0_20px)] border-4 border-black shadow-[6px_6px_0px_#000]" />
         ) : (
           <div className="bg-white border-4 border-black shadow-[6px_6px_0px_#000] overflow-x-auto">
             <table className="w-full border-collapse">
@@ -139,13 +139,13 @@ const CategoriesPage = () => {
                     <td className="border-[3px] border-black p-4 text-left text-black font-semibold bg-white">
                       <div className="flex gap-2.5">
                         <button 
-                          className="inline-flex items-center justify-center p-2 bg-[#FFE600] text-black border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer transition-all duration-100 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none" 
+                          className="inline-flex items-center justify-center p-2 bg-[#FFE600] text-black border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer transition-all duration-100 active:translate-x-0.75 active:translate-y-0.75 active:shadow-none" 
                           onClick={() => openEdit(cat)}
                         >
                           <Pencil size={18} strokeWidth={2.5} />
                         </button>
                         <button 
-                          className="inline-flex items-center justify-center p-2 bg-[#FF4949] text-black border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer transition-all duration-100 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none" 
+                          className="inline-flex items-center justify-center p-2 bg-[#FF4949] text-black border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer transition-all duration-100 active:translate-x-0.75 active:translate-y-0.75 active:shadow-none" 
                           onClick={() => handleDelete(cat.id, cat.name)}
                         >
                           <Trash2 size={18} strokeWidth={2.5} />
@@ -161,14 +161,14 @@ const CategoriesPage = () => {
 
         {/* Modal */}
         {modal && (
-          <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-[100] p-5" onClick={closeModal}>
-            <div className="bg-white w-full max-w-[500px] border-4 border-black shadow-[8px_8px_0px_#000] flex flex-col" onClick={(e) => e.stopPropagation()}>
+          <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-100 p-5" onClick={closeModal}>
+            <div className="bg-white w-full max-w-125 border-4 border-black shadow-[8px_8px_0px_#000] flex flex-col" onClick={(e) => e.stopPropagation()}>
               <div className="flex justify-between items-center p-5 border-b-4 border-black bg-[#FFE600]">
                 <h2 className="m-0 text-[22px] font-black uppercase">
                   {editItem ? 'Edit Kategori' : 'Tambah Kategori'}
                 </h2>
                 <button 
-                  className="bg-[#FF4949] border-[3px] border-black shadow-[3px_3px_0px_#000] p-1 cursor-pointer transition-all duration-100 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none" 
+                  className="bg-[#FF4949] border-[3px] border-black shadow-[3px_3px_0px_#000] p-1 cursor-pointer transition-all duration-100 active:translate-x-0.75 active:translate-y-0.75 active:shadow-none" 
                   onClick={closeModal}
                 >
                   <X size={20} strokeWidth={3} color="#fff" />
@@ -183,7 +183,7 @@ const CategoriesPage = () => {
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Contoh: Seminar, Workshop, ..."
                     required
-                    className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                    className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                   />
                 </div>
                 <div>
@@ -193,17 +193,17 @@ const CategoriesPage = () => {
                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                     placeholder="Deskripsi kategori (opsional)"
                     rows={3}
-                    className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                    className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                   />
                 </div>
                 <div>
                   <label className="block font-extrabold mb-2 text-black">Warna</label>
-                  <div className="flex items-center gap-[15px]">
+                  <div className="flex items-center gap-3.75">
                     <input
                       type="color"
                       value={form.color}
                       onChange={(e) => setForm({ ...form, color: e.target.value })}
-                      className="w-[60px] h-[40px] p-0 border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer"
+                      className="w-15 h-10 p-0 border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer"
                     />
                     <span 
                       className="py-2 px-4 border-[3px] border-black font-extrabold shadow-[3px_3px_0px_#000]" 

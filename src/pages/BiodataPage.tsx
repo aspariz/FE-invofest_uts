@@ -1,4 +1,4 @@
-import { Github, Mail, MapPin, Phone, GraduationCap } from 'lucide-react';
+import { Mail, MapPin, Phone, GraduationCap } from 'lucide-react';
 
 const BiodataPage = () => {
   return (
@@ -62,7 +62,7 @@ const BiodataPage = () => {
                     rel="noopener noreferrer"
                     className="flex items-center gap-1.25 border-2 border-[#111] py-1 px-[0.6rem] bg-[#111] text-white no-underline transition-all duration-100 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#111]"
                   >
-                    <Github size={16} /> aspariz
+                    <span className="font-bold">GitHub</span>
                   </a>
                 </div>
               </div>

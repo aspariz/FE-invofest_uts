@@ -119,7 +119,7 @@ const EventsPage = () => {
 
         {/* Table Content */}
         {loading ? (
-          <div className="h-[300px] bg-[repeating-linear-gradient(-45deg,#f0f0f0,#f0f0f0_10px,#e0e0e0_10px,#e0e0e0_20px)] border-4 border-black shadow-[6px_6px_0px_#000]" />
+          <div className="h-75 bg-[repeating-linear-gradient(-45deg,#f0f0f0,#f0f0f0_10px,#e0e0e0_10px,#e0e0e0_20px)] border-4 border-black shadow-[6px_6px_0px_#000]" />
         ) : (
           <div className="bg-white border-4 border-black shadow-[6px_6px_0px_#000] overflow-x-auto">
             <table className="w-full border-collapse">
@@ -151,7 +151,7 @@ const EventsPage = () => {
                     <td className="border-[3px] border-black p-4 text-left text-black align-top font-semibold bg-white text-[14px]">
                       <strong className="text-[16px] font-extrabold">{ev.title}</strong>
                       {ev.capacity > 0 && (
-                        <div className="flex items-center gap-[6px] text-[12px] text-[#555] mt-[6px] font-bold">
+                        <div className="flex items-center gap-1.5 text-[12px] text-[#555] mt-1.5 font-bold">
                           <Users size={14} strokeWidth={2.5} /> {ev.capacity} peserta
                         </div>
                       )}
@@ -170,15 +170,15 @@ const EventsPage = () => {
                     </td>
                     <td className="border-[3px] border-black p-4 text-left text-black align-top font-semibold bg-white text-[14px]">{ev.pembicara?.name}</td>
                     <td className="border-[3px] border-black p-4 text-left text-black align-top font-semibold bg-white text-[14px]">
-                      <div className="flex items-center gap-[6px] font-extrabold text-black">
+                      <div className="flex items-center gap-1.5 font-extrabold text-black">
                         <Calendar size={14} strokeWidth={2.5} /> {new Date(ev.date).toLocaleDateString('id-ID')}
                       </div>
-                      <div className="flex items-center gap-[6px] text-[12px] text-[#555] mt-[6px] font-bold">
+                      <div className="flex items-center gap-1.5 text-[12px] text-[#555] mt-1.5 font-bold">
                         <Clock size={14} strokeWidth={2.5} /> {ev.time}
                       </div>
                     </td>
                     <td className="border-[3px] border-black p-4 text-left text-black align-top font-semibold bg-white text-[14px]">
-                      <div className="flex items-center gap-[6px] text-[12px] text-[#555] font-bold mt-0">
+                      <div className="flex items-center gap-1.5 text-[12px] text-[#555] font-bold mt-0">
                         <MapPin size={14} strokeWidth={2.5} /> {ev.location}
                       </div>
                     </td>
@@ -197,13 +197,13 @@ const EventsPage = () => {
                     <td className="border-[3px] border-black p-4 text-left text-black align-top font-semibold bg-white text-[14px]">
                       <div className="flex gap-2 flex-wrap">
                         <button 
-                          className="inline-flex items-center justify-center p-2 bg-[#FFE600] text-black border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer transition-all duration-100 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none" 
+                          className="inline-flex items-center justify-center p-2 bg-[#FFE600] text-black border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer transition-all duration-100 active:translate-x-0.75 active:translate-y-0.75 active:shadow-none" 
                           onClick={() => openEdit(ev)}
                         >
                           <Pencil size={18} strokeWidth={2.5} />
                         </button>
                         <button 
-                          className="inline-flex items-center justify-center p-2 bg-[#FF4949] text-black border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer transition-all duration-100 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none" 
+                          className="inline-flex items-center justify-center p-2 bg-[#FF4949] text-black border-[3px] border-black shadow-[3px_3px_0px_#000] cursor-pointer transition-all duration-100 active:translate-x-0.75 active:translate-y-0.75 active:shadow-none" 
                           onClick={() => handleDelete(ev.id, ev.title)}
                         >
                           <Trash2 size={18} strokeWidth={2.5} />
@@ -219,14 +219,14 @@ const EventsPage = () => {
 
         {/* Modal */}
         {modal && (
-          <div className="fixed inset-0 bg-black/70 flex justify-center items-start z-[100] py-10 px-5 overflow-y-auto" onClick={closeModal}>
-            <div className="bg-white w-full max-w-[800px] border-4 border-black shadow-[8px_8px_0px_#000] flex flex-col m-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="fixed inset-0 bg-black/70 flex justify-center items-start z-100 py-10 px-5 overflow-y-auto" onClick={closeModal}>
+            <div className="bg-white w-full max-w-200 border-4 border-black shadow-[8px_8px_0px_#000] flex flex-col m-auto" onClick={(e) => e.stopPropagation()}>
               <div className="flex justify-between items-center p-5 border-b-4 border-black bg-[#FFE600] sticky top-0 z-10">
                 <h2 className="m-0 text-[22px] font-black uppercase">
                   {editItem ? 'Edit Event' : 'Tambah Event'}
                 </h2>
                 <button 
-                  className="bg-[#FF4949] border-[3px] border-black shadow-[3px_3px_0px_#000] p-1 cursor-pointer transition-all duration-100 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none" 
+                  className="bg-[#FF4949] border-[3px] border-black shadow-[3px_3px_0px_#000] p-1 cursor-pointer transition-all duration-100 active:translate-x-0.75 active:translate-y-0.75 active:shadow-none" 
                   onClick={closeModal}
                 >
                   <X size={20} strokeWidth={3} color="#fff" />
@@ -241,30 +241,30 @@ const EventsPage = () => {
                     onChange={(e) => setForm({ ...form, title: e.target.value })} 
                     placeholder="Judul event" 
                     required 
-                    className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                    className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                   />
                 </div>
                 
                 <div className="flex gap-5 flex-wrap">
-                  <div className="flex-1 min-w-[250px]">
+                  <div className="flex-1 min-w-62.5">
                     <label className="block font-extrabold mb-2 text-black">Kategori *</label>
                     <select 
                       value={form.categoryId} 
                       onChange={(e) => setForm({ ...form, categoryId: e.target.value })} 
                       required
-                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                     >
                       <option value="">-- Pilih Kategori --</option>
                       {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                   </div>
-                  <div className="flex-1 min-w-[250px]">
+                  <div className="flex-1 min-w-62.5">
                     <label className="block font-extrabold mb-2 text-black">Pembicara *</label>
                     <select 
                       value={form.pembicaraId} 
                       onChange={(e) => setForm({ ...form, pembicaraId: e.target.value })} 
                       required
-                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                     >
                       <option value="">-- Pilih Pembicara --</option>
                       {pembicara.map((p) => <option key={p.id} value={p.id}>{p.name} - {p.title}</option>)}
@@ -273,30 +273,30 @@ const EventsPage = () => {
                 </div>
 
                 <div className="flex gap-5 flex-wrap">
-                  <div className="flex-1 min-w-[250px]">
+                  <div className="flex-1 min-w-62.5">
                     <label className="block font-extrabold mb-2 text-black">Tanggal *</label>
                     <input 
                       type="date" 
                       value={form.date} 
                       onChange={(e) => setForm({ ...form, date: e.target.value })} 
                       required 
-                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                     />
                   </div>
-                  <div className="flex-1 min-w-[250px]">
+                  <div className="flex-1 min-w-62.5">
                     <label className="block font-extrabold mb-2 text-black">Waktu *</label>
                     <input 
                       type="time" 
                       value={form.time} 
                       onChange={(e) => setForm({ ...form, time: e.target.value })} 
                       required 
-                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                     />
                   </div>
                 </div>
 
                 <div className="flex gap-5 flex-wrap">
-                  <div className="flex-1 min-w-[250px]">
+                  <div className="flex-1 min-w-62.5">
                     <label className="block font-extrabold mb-2 text-black">Lokasi *</label>
                     <input 
                       type="text" 
@@ -304,10 +304,10 @@ const EventsPage = () => {
                       onChange={(e) => setForm({ ...form, location: e.target.value })} 
                       placeholder="Auditorium, Zoom, ..." 
                       required 
-                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                     />
                   </div>
-                  <div className="flex-1 min-w-[250px]">
+                  <div className="flex-1 min-w-62.5">
                     <label className="block font-extrabold mb-2 text-black">Kapasitas</label>
                     <input 
                       type="number" 
@@ -315,18 +315,18 @@ const EventsPage = () => {
                       onChange={(e) => setForm({ ...form, capacity: e.target.value })} 
                       placeholder="0 = unlimited" 
                       min="0" 
-                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                     />
                   </div>
                 </div>
 
                 <div className="flex gap-5 flex-wrap">
-                  <div className="flex-1 min-w-[250px]">
+                  <div className="flex-1 min-w-62.5">
                     <label className="block font-extrabold mb-2 text-black">Status</label>
                     <select 
                       value={form.status} 
                       onChange={(e) => setForm({ ...form, status: e.target.value })}
-                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                     >
                       <option value="upcoming">Akan Datang</option>
                       <option value="ongoing">Berlangsung</option>
@@ -334,14 +334,14 @@ const EventsPage = () => {
                       <option value="cancelled">Dibatalkan</option>
                     </select>
                   </div>
-                  <div className="flex-1 min-w-[250px]">
+                  <div className="flex-1 min-w-62.5">
                     <label className="block font-extrabold mb-2 text-black">URL Gambar</label>
                     <input 
                       type="url" 
                       value={form.imageUrl} 
                       onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} 
                       placeholder="https://..." 
-                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                      className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                     />
                   </div>
                 </div>
@@ -353,7 +353,7 @@ const EventsPage = () => {
                     onChange={(e) => setForm({ ...form, description: e.target.value })} 
                     placeholder="Deskripsi event..." 
                     rows={4} 
-                    className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-[2px] focus:-translate-y-[2px]"
+                    className="w-full p-3 border-[3px] border-black bg-white text-[15px] font-semibold text-black shadow-[3px_3px_0px_#000] transition-all duration-200 focus:outline-none focus:bg-[#E0FFFF] focus:shadow-[5px_5px_0px_#000] focus:-translate-x-0.5 focus:-translate-y-0.5"
                   />
                 </div>
 

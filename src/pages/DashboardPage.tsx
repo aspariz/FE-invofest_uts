@@ -45,7 +45,7 @@ const DashboardPage = () => {
   ];
 
   return (
-    <div className="min-h-full bg-[#f5f0e8] bg-[radial-gradient(#c9c0b0_1px,transparent_1px)] bg-[size:24px_24px] p-6 font-mono lg:p-10">
+    <div className="min-h-full bg-[#f5f0e8] bg-[radial-gradient(#c9c0b0_1px,transparent_1px)] bg-size-[24px_24px] p-6 font-mono lg:p-10">
       
       {/* Header */}
       <div className="mb-10 flex max-w-4xl items-center gap-6 border-4 border-black bg-[#ffed00] p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
@@ -66,7 +66,7 @@ const DashboardPage = () => {
           {[...Array(4)].map((_, i) => (
             <div 
               key={i} 
-              className="h-[148px] animate-pulse border-4 border-black bg-gray-300 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]" 
+              className="h-37 animate-pulse border-4 border-black bg-gray-300 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]" 
             />
           ))}
         </div>
@@ -79,7 +79,7 @@ const DashboardPage = () => {
               className="group relative flex cursor-default flex-col gap-4 overflow-hidden border-4 border-black p-6 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] transition-all duration-150 ease-in-out hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
             >
               {/* Corner Triangle Decoration */}
-              <div className="absolute right-0 top-0 h-0 w-0 border-l-[28px] border-t-[28px] border-l-transparent border-t-black" />
+              <div className="absolute right-0 top-0 h-0 w-0 border-l-28 border-t-28 border-l-transparent border-t-black" />
               
               <div
                 style={{ backgroundColor: color }}
